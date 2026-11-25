@@ -1,0 +1,23 @@
+\begin{table*}[!t]
+\caption{Conceptual links between attack types and smart-grid components}
+\label{tab:threatmap}
+\centering
+\begingroup
+\setlength{\tabcolsep}{4.0pt}
+\renewcommand{\arraystretch}{1.17}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Attack family} & \textbf{Field sensing / AMI} & \textbf{Networks / substations} & \textbf{Control / applications} \\
+\midrule
+Measurement FDIA & Direct target: PMU/sensor streams & Possible modification, replay or routing compromise & State estimation and downstream operational decisions \\
+DoS / DDoS & Endpoint exhaustion possible & Primary communications target & Teleprotection or monitoring degradation \\
+Spoofing / MITM & Synthetic telemetry possible & Primary interception and impersonation surface & Spoofed commands or analytic inputs \\
+Meter manipulation & Primary AMI integrity threat & Concentrators and head-end data paths & Billing, DER settlement and load forecasts \\
+Relay/protection tampering & Local IED interfaces & Substation engineering paths & Tripping/setting logic and safety state \\
+Adversarial ML attack & Malicious or altered features & Training or inference transport & Detector decision and alert triage \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\vspace{1.5pt}\parbox{\textwidth}{\footnotesize\emph{Note:} Conceptual threat-to-component associations, not measured attack incidence, attack success probabilities or severity rankings.}
+\end{table*}

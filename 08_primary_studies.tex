@@ -1,0 +1,21 @@
+
+\begin{table*}[!t]
+\caption{Targeted primary-evidence matrix: task and dataset validity precede performance interpretation}\label{tab:studies}
+\centering\begingroup\scriptsize\setlength{\tabcolsep}{3.0pt}\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}p{0.145\textwidth}p{0.215\textwidth}p{0.225\textwidth}p{0.205\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Study / access} & \textbf{Detection task; data} & \textbf{Quantum role; reported environment} & \textbf{Source-supported outcome / control} & \textbf{Unresolved inference}\\\midrule
+Hammadia 2025 \cite{ref11} (PA) & Transformer relay false-trip FDIA; protection signals & VQC; conference description & Application-specific detector concept & Source-level split, backend and independent fault trials need checking.\\
+Hammadia 2026 \cite{ref12} (PA) & Substation/relay FDIA; electrical cases & Optimized variational circuit; author-reported HIL & Power-system integration claims & Quantum-execution location and independent utility test unresolved.\\
+Saber 2026 \cite{ref16} (PA) & Transformer differential-relay false trips; OPAL-RT scenarios & Quantum convolution plus classical DL; reported HIL & Author-reported fault dependability and time tests & Independent generalization and end-to-end QPU latency not verified.\\
+Huang 2026 \cite{ref15} (PA) & Sparse state-estimation FDIA; simulated power cases & Weighted quantum kernel, Nystr\"om; simulator/noise study & Reported kernel and noise comparisons & Full classical feature/compute matching and QPU benefit unresolved.\\
+Said 2023 \cite{ref13} (FT) & 2,950 CIC-DDoS2019 benign/SSDP flows; 38 features & HHL/linear-system LS-QSVM; local Qiskit simulator & Sections 3--4: 2,950 CIC-DDoS2019 rows, 38 features; classical SVM comparison & Non-grid flows; held-out source split and real-QPU timing unresolved.\\
+Said et al. 2024 \cite{said2024} (FT) & CIC-DDoS2019 flow traffic; network-origin records & Quantum-entropy Q-learning; Qiskit simulator, i7 CPU & QEQ vs QL/EQ; authors report 100 vs 700 episodes & Convergence result is simulation, not QPU speedup or utility-field protection.\\
+Xue et al. 2021 \cite{theft2021} (PA) & AMI electricity-theft classification; publisher abstract & Quantum classifier; backend unassessed & Accuracy improves with training epochs (authors) & Customer leakage, prevalence and compute costs unassessed.\\
+Blazakis 2025 \cite{ref14} (FT) & OEDI consumption; 31 Ausgrid net-metering customers & Hybrid ~10-qubit VQC; numerical simulation; 75/15/10 partition & Net-meter F1 QML 0.976; XGBoost 0.978; distinct task results & Customer-disjoint split, train-only scaler and rare-theft precision unresolved.\\
+Charnaux et al. 2026 \cite{theft2026} (PA) & Meter-theft classification; publisher abstract & Hybrid / quantum-inspired PennyLane approach; workstation/HPC & Classical models remain fast; hybrid models competitive (authors) & Exact native dataset, comparator and QPU execution require full text.\\
+Cheng 2025 \cite{ref20,kdd99} (FT) & Grid-framed IDS tested on \textbf{KDD Cup 1999 generic military-LAN connections} & Quantum-enhanced swarm/ELM optimizer; classical numerical study & 97.5\% author-reported; labeled dataset provenance contradicted by UCI & Does \textbf{not} demonstrate grid-measurement/relay or physical QPU performance.\\
+Islam 2026 \cite{ref17} (FT) & MSU/ORNL power-attack benchmark & Simulated kernels and VQC; tuned classical controls & \textbf{Tuned LightGBM} (arXiv v1) 0.905 row split $\rightarrow$ 0.594 file holdout & Preprint; later live repository additions are not pinned; no independent replication.\\
+\bottomrule\end{tabularx}\endgroup
+\par\vspace{3pt}\noindent\parbox{\textwidth}{\scriptsize\emph{Access codes:} FT = accessible full text/HTML inspected; PA = publisher/author abstract/metadata only. Author-attributed HIL is cyber-physical testing, not evidence that a classifier ran on a QPU. No accuracy pooling is implied.}
+\end{table*}

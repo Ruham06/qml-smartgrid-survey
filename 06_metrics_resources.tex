@@ -1,0 +1,21 @@
+\begin{table*}[!t]
+\caption{Four dimensions for evidence-grade QML-IDS evaluation}
+\label{tab:metrics}
+\centering
+\begingroup
+\setlength{\tabcolsep}{4.0pt}
+\renewcommand{\arraystretch}{1.17}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Dimension} & \textbf{Minimum measurements} & \textbf{Why accuracy alone is insufficient} & \textbf{Recommended report} \\
+\midrule
+Detection quality & Attack recall, macro-F1, AUPRC, MCC; false alarms/time & Prevalence and different miss costs distort overall accuracy & Per-class confusion and held-out threshold policy \\
+Robustness / transfer & Site/time/source holdout; drift; perturbation constraints & Row-wise leakage or easy attacks inflate performance & Seeded attack suites, retained performance and confidence intervals \\
+Quantum resource cost & Qubits, encoding, depth, entangling gates, shots, simulator/QPU & State preparation and repeated kernel calls dominate true cost & End-to-end runtime, queueing, shot budget and execution environment \\
+Operational assurance & Time-to-detection, p95/p99 latency, HIL, recovery & High F1 cannot guarantee protection dependability & Shadow-mode alarms, fallback, audit and decision authority \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\vspace{1.5pt}\parbox{\textwidth}{\footnotesize\emph{Note:} This table specifies a reporting contract; it does not assert that every reviewed publication reported all fields.}
+\end{table*}

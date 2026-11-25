@@ -1,0 +1,22 @@
+\begin{table*}[!t]
+\caption{Smart-grid IDS data modalities and evaluation caveats}
+\label{tab:data}
+\centering
+\begingroup
+\setlength{\tabcolsep}{4.0pt}
+\renewcommand{\arraystretch}{1.17}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Input modality} & \textbf{Typical sources / signals} & \textbf{Representative detection task} & \textbf{Limitation that must be reported} \\
+\midrule
+Electrical time series & PMU synchrophasors, voltage/current, frequency, SCADA traces & State-estimation FDIA; topology/anomaly detection & Topology, loading, sampling clock, site and seasonal regime \\
+Relay/protection events & IED currents, trip/status windows, protection settings & False-trip FDIA vs genuine faults & Dependability, security, misoperation risk and HIL timing \\
+Meter / DER traces & AMI reads, generation, net-metering, inverter/DER telemetry & Theft or fabricated generation / consumption & Customer leakage, fraud ground truth, site independence \\
+Network packets/flows & Substation LAN, WAN telemetry, microgrid traffic, CIC-DDoS2019 & DoS/DDoS, replay, spoofing & General network data are not proof of physical grid validity \\
+Bench / synthetic / testbed & IEEE bus test cases, co-simulation, OPAL-RT, hardware testbeds & Controlled fault/attack ablations and stress testing & Synthetic domain gap, system realism and quantum backend location \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\vspace{1.5pt}\parbox{\textwidth}{\footnotesize\emph{Note:} Data categories and limitations are task-dependent. Dataset selection does not by itself establish external validity.}
+\end{table*}

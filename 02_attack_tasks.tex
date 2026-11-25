@@ -1,0 +1,22 @@
+\begin{table*}[!t]
+\caption{Smart-grid attack tasks, defended assets and appropriate tests}
+\label{tab:attacks}
+\centering
+\begingroup
+\setlength{\tabcolsep}{4.0pt}
+\renewcommand{\arraystretch}{1.17}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Task / protected asset} & \textbf{Relevant data} & \textbf{Potential consequence} & \textbf{Validation requirement} \\
+\midrule
+State-estimation FDIA \cite{ref43} & SCADA/PMU measurements; H matrix & Biased system state, unsafe dispatch & Stealth-aware attacks; scenario/topology holdouts \\
+Differential-relay false trip \cite{ref11} & Relay measurements, currents, fault windows & False trip or impaired dependability & True-fault discrimination; worst-case latency; HIL \\
+DDoS / availability \cite{ref13} & Flows, packets, message delays & Telemetry/control disruption & Time-grouped events; workload realism \\
+Meter manipulation and theft \cite{ref14} & Consumption and net-metering profiles & Financial loss; misleading profiles & Low-prevalence precision; seasonal/site holdouts \\
+Command / coordinated attack \cite{ref44} & Substation event and control logs & Unsafe action or cascading effect & Physically plausible attack sequences; action audit \\
+Learning-system compromise \cite{ref17} & Model features, labels, query interface & Evasion, poisoning, degraded trust & Threat-model-defined white/black-box attacks \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{table*}

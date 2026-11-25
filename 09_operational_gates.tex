@@ -1,0 +1,13 @@
+
+\begin{table*}[!t]
+\caption{Five aligned deployment stages and their observable review gates (proposed, not certified)}\label{tab:gates}
+\centering\begingroup\footnotesize\setlength{\tabcolsep}{3.6pt}\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\textwidth}{@{}p{0.115\textwidth}p{0.295\textwidth}p{0.25\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Stage} & \textbf{Required evidence artifact} & \textbf{Observable decision / gate} & \textbf{Authority ceiling}\\\midrule
+1. Scope & Protected asset, task, threat access, attack/fault costs & G1: clearly defined labels, decision and consequences & Offline formulation only\\
+2. Data & Provenance/rights, site or episode IDs, frozen splits & G2: no training-test information leakage; test cases locked & Offline development only\\
+3. Compare & Strong classical/physics baseline, matched ablation, full quantum budget & G3: incremental benefit and costs measured on identical cases & Offline testing only\\
+4. Validate & Independent attack/fault tests, HIL or appropriate prospective emulator, p95/p99 latency & G4: robustness, deadlines, fallback and audit independently reviewed & HIL and non-authoritative shadow alarms\\
+5. Advise & Operator adjudication, drift watch, rollback/change control & Go/no-go on local predefined acceptance policy; periodic recertification & Human-reviewed recommendations, \emph{not} autonomous switching or tripping\\
+\bottomrule\end{tabularx}\endgroup\end{table*}

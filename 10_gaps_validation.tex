@@ -1,0 +1,22 @@
+\begin{table*}[!t]
+\caption{Research gaps translated into falsifiable validation studies}
+\label{tab:gaps}
+\centering
+\begingroup
+\setlength{\tabcolsep}{4.0pt}
+\renewcommand{\arraystretch}{1.17}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Current evidence gap} & \textbf{Required controlled test or design} & \textbf{Defensible conclusion if passed} \\
+\midrule
+Limited cross-site generalization & Hold out complete utilities, source files, devices and attacker campaigns & Transfer to independently collected operating contexts \\
+Uncertain quantum contribution & Ablate quantum block and compare same features, tuning and compute budgets & Incremental value against tuned classical alternatives \\
+Simulation and quantum noise dependence & Report shots, qubits, depth, readout/noise and backend; repeat on QPU if claimed & Hardware-aware feasibility under stated cost bounds \\
+Weak adversarial robustness evidence & Physical feasibility constraints; poisoning/evasion; temporal and topology shift & Robustness within an explicit attacker threat model \\
+Unclear grid protection assurance & Independent HIL, realistic faults, latency stress, shadow audit & Evidence for bounded advisory assistance, not automatic relay control \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\vspace{1.5pt}\parbox{\textwidth}{\footnotesize\emph{Note:} Proposed future research tests. Passing any one test does not establish safe autonomous operation.}
+\end{table*}

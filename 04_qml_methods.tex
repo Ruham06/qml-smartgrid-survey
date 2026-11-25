@@ -1,0 +1,14 @@
+
+\begin{table*}[!t]
+\caption{Independent dimensions for identifying quantum and quantum-related IDS models}\label{tab:methods}
+\centering\begingroup\footnotesize\setlength{\tabcolsep}{3.6pt}\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\textwidth}{@{}p{0.17\textwidth}p{0.24\textwidth}p{0.25\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Coding axis} & \textbf{Possible values} & \textbf{Illustrative evidence} & \textbf{Important distinction}\\\midrule
+Execution substrate & Classical quantum-inspired computation; quantum-circuit simulation; physical QPU & Cheng's optimizer \cite{ref20}; Islam simulator \cite{ref17} & An optimizer labeled quantum need not run quantum gates.\\
+Quantum computational role & Kernel estimation; trainable circuit; quantum feature layer; reinforcement/optimization & Huang kernel \cite{ref15}; Hammadia circuit \cite{ref11}; Said et al. Q-learning \cite{said2024} & A role is not an entire architecture or validation level.\\
+System architecture & Standalone classifier; hybrid quantum--classical predictor; classical detector with quantum-inspired tuner & Relay hybrid layers \cite{ref16}; Cheng ELM \cite{ref20} & \textbf{Circuit-based and hybrid are not exclusive.}\\
+Data and protected task & PMU or electrical states; relay traces; smart meter; generic network flows & Blazakis theft \cite{ref14}; Said DDoS \cite{ref13} & Grid framing does not prove grid-native data.\\
+Validation context & Offline samples; electrical simulation; CPS HIL; shadow alerts; utility field & Reported OPAL-RT/HIL \cite{ref16}; grid simulator \cite{ref15} & CPS HIL does not establish QPU execution or field operation.\\
+\bottomrule\end{tabularx}\endgroup
+\end{table*}

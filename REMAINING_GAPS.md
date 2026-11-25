@@ -1,0 +1,10 @@
+# Remaining gaps after v3 revision (2026-11-03)
+
+1. **Six full-text primary sources unavailable in this review:** Hammadia 2025 and 2026, Saber 2026, Huang 2026, Xue 2021 and Charnaux 2026. Do not infer unperformed testing from these access gaps. Obtain legitimate full articles for further criterion-level evidence and page-specific methods citations.
+2. **Dataset partitions and feature-fit boundaries:** Blazakis reports 75/15/10 fractions but the author-reported partition does not independently demonstrate customer/site/season-disjoint holdout. Said 2023 is a generic DDoS data subset, not live microgrid capture. Source independent splits remain unassessed for many records.
+3. **Relay and power-kernel engineering assurance:** reported HIL means cyber-physical testbed integration, not QPU execution; independent false-trip/genuine-fault tests, tail timing, rollback, fallback and physical quantum backend still need review.
+4. **Reference-level verification:** many inherited general-context BibTeX entries were imported from an earlier bibliography and still require manual author/title/year/DOI audit. The included status CSV must not be interpreted as every entry verified.
+5. **Living model card:** no fixed git SHA for the later Islam author repository; arXiv:2608.15617v1 is the pinned basis for rounded preprint numerical claims, later uncertainty not imported.
+6. **Study families:** Hammadia relay 2025/2026 and Saber/Hammadia thematic teams may share underlying scenarios or testbeds; independence cannot be established from metadata. Said 2023/2024 share source lineage but differ in QSVM/HHL vs entropy/RL roles.
+7. **Original empirical replication:** this is a critical evidence review, not an experimental benchmark or registered systematic review. No hardware, field, independent model re-run, grid-safety certification or prospective intrusion response trial was conducted.
+8. **Submission metadata:** verified author list/affiliation/funding/target journal policy and, where required, originality/AI-assisted figure disclosure are not provided and must be completed by authors.
