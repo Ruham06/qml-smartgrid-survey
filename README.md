@@ -1,28 +1,37 @@
-# IEEE QML Smart-Grid Survey v3 — Original Figures Restored
+# Quantum Machine Learning for Smart-Grid Intrusion Detection: A Critical Review
 
-**Source of manuscript, tables, citations and audits:** previously compiled evidence-revision v3 and the matching user-uploaded `QML_Survey_Evidence_Revised_v3(1).pdf` (identical to the existing v3 release PDF). The academic writing, 12 tables and evidence files are retained from v3. No new research claims or primary-study methods appraisals were added as part of this figure-only revision.
+Supplementary material for the review by F. I. J. Farhad, M. M. Rashid and A. Shahidinejad
+(School of Engineering and Technology, CQUniversity Australia).
 
-**What changed:** Ten original, user-approved colorful conceptual figure illustrations replace the ten newly vector-redrawn figures. Three mandatory originals remain: (1) QML taxonomy; (2) feature engineering and model training; (3) quantum encoding and Q-IDS model families. Only four figure captions were adjusted to match the legacy picture content. Figures are full-color PNGs, not claimed to be editable vector files. The figure number and caption are typeset below by IEEEtran, not baked onto the figure.
+## Contents
 
-The Figure 5, 6 and 9 images use higher-resolution crops of the **same previously shared artwork** (not newly generated). Previous low-resolution figure files for those three are retained in `figures/source_legacy_png/`; Figure 9's cropped red bottom warning has been restored from the earlier original artwork. `audit/figure_manifest.csv` records original paths and what changed. Do not describe old PNG artwork as newly drawn SVG.
+| Folder | What it holds |
+|---|---|
+| `paper/` | IEEE LaTeX source (`main.tex`, `refs.bib`, `main.bbl`), the evidence-map figure and the compiled PDF |
+| `data/evidence_matrix.csv` | Coding of the 27 empirical studies against seven design safeguards (one row per study) |
+| `data/evidence_ledger.md` | Per-paper extraction notes: task, data, model, comparators, split, results and validity threats, with section/page pointers |
+| `search/` | Search strings, dates and record counts for Scopus and arXiv; raw arXiv API response |
 
-## Deliverables
-- `Survey_Paper.pdf`: compiled IEEE two-column manuscript with restored original figures.
-- `main.tex`, `references.bib`: LaTeX manuscript and IEEE-style bibliography.
-- `tables/`: twelve LaTeX table files, unchanged from evidence-revision v3.
-- `figures/`: original user-approved figures, including three mandatory illustrations.
-- `audit/`, `supplement/`: the v3 search/selection/bibliography and criterion-based appraisal files. See the original v3 evidence limitations.
-- `RESTORATION_NOTES.md`: figure mapping and paper-version comparison.
+## Coding scheme (`evidence_matrix.csv`)
 
-## Compile
-Overleaf: upload folder/ZIP, open `main.tex`, use pdfLaTeX with Biber. For TeX Live:
+| Column | Values |
+|---|---|
+| `tier` | A = smart-grid security; B = network/IoT/ICS intrusion detection |
+| `data` | `simplant` power-system simulation; `testbed` recorded utility or testbed data; `synth` synthetic; `nids` generic network benchmark; `qdata` quantum-generated |
+| `exec` | `sim` noiseless simulator; `noisy` noisy simulator or fake backend; `qpu` real quantum processor; `qi` quantum-inspired classical |
+| `tree` | 1 if an in-study tuned random-forest or gradient-boosting comparator is reported |
+| `budget` | 1 if an equal tuning budget is stated |
+| `split` | 1 if the hold-out is by source file, scenario or time |
+| `ablation` | 1 if the quantum layer is removed or replaced by a matched classical surrogate |
+| `adv` | `none`, `wb` white-box, `both` white-box and transfer |
+| `lat` | 1 if a latency or inference time is reported |
+| `outcome` | vs strongest in-study classical comparator: `Q` quantum better, `P` parity, `C` classical better, `NB` no matched classical comparator |
 
-```bash
-pdflatex -interaction=nonstopmode -halt-on-error main.tex
-biber main
-pdflatex -interaction=nonstopmode -halt-on-error main.tex
-pdflatex -interaction=nonstopmode -halt-on-error main.tex
+A safeguard is coded 1 only if the paper's own text reports it.
+
+## Build
+
 ```
-
-These are legacy raster diagrams. Printed image resolution and scientific figure rights should be checked before journal submission; retaining the original imagery is the user's explicit choice. The v3 paper remains a critical narrative survey rather than a systematic review; the full-text and reference-verification gaps in `audit/REMAINING_GAPS.md` remain open.
-
+cd paper
+pdflatex main && bibtex main && pdflatex main && pdflatex main
+```
