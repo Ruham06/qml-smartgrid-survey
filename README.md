@@ -7,7 +7,7 @@ Supplementary material for the review by F. I. J. Farhad, M. M. Rashid and A. Sh
 
 | Folder | What it holds |
 |---|---|
-| `paper/` | IEEE LaTeX source (`main.tex`, `refs.bib`, `main.bbl`), the evidence-map figure and the compiled PDF |
+| `paper/` | IEEE LaTeX source (`main.tex`, `refs.bib`), the evidence-map figure and the compiled PDF |
 | `data/evidence_matrix.csv` | Coding of the 27 empirical studies against seven design safeguards (one row per study) |
 | `data/evidence_ledger.md` | Per-paper extraction notes: task, data, model, comparators, split, results and validity threats, with section/page pointers |
 | `search/` | Search strings, dates and record counts for Scopus and arXiv; raw arXiv API response |
