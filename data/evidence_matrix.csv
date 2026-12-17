@@ -26,3 +26,13 @@ Wang2025,B,NIDS,nids,sim,0,0,0,0,none,0,Q
 Ciuonzo2026,B,NIDS-IoT,nids,noisy,0,0,1,0,none,1,C
 Kadi2025,B,NIDS-IoT,nids,sim,0,0,0,0,none,0,NB
 Cultice2024,B,ICS-anomaly,testbed,sim,0,0,0,0,none,0,Q
+Barati2026_QuanoPMU,A,anomaly-PMU,simplant,sim,0,0,0,0,none,0,NB
+Yao2025_QGAN,A,anomaly-PMU,simplant,sim,0,0,0,0,none,0,P
+Peng2025_VDAO,A,attack-ICS,testbed,sim,0,0,0,1,none,0,C
+Vasan2025_QEns,A,attack-ICS,testbed,sim,0,0,0,0,none,0,NB
+AlHawawreh2025_QRL,A,ransomware-IIoT,nids,sim,0,0,0,0,none,0,Q
+Pornobi2026_HQNN,A,attack-ICS,testbed,sim,0,0,0,0,none,1,Q
+Singh2025_QRFDRL,A,FDIA,simplant,sim,0,0,0,0,none,1,NB
+Jia2025_QCNN,A,theft,synth,sim,0,0,0,0,none,0,NB
+Ogiesoba2025_DG,A,FDIA-DG,simplant,sim,0,0,0,0,none,0,Q
+Cirillo2025_QAE,A,attack-ICS,testbed,sim,0,0,0,0,none,0,P

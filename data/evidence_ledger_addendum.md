@@ -1,0 +1,20 @@
+# Ledger addendum: full texts retrieved after database screening (17 Dec 2026)
+
+## Included (10)
+- **Barati & Aghababa 2026, QuanoPMU (SGSMA).** Training-free random-ansatz QAE + SWAP test; SGSMA-2024 IEEE-39 PMU data (8 anomaly types incl. bad-data injection); bus-2 PMU, PCA 14->8, 3 qubits, Qiskit Aer. Random stratified 70/30 split of a time series. AUC 0.563, recall 8.4%, AP 0.159 (base rate 0.117). Only comparator: trained QNN. No classical baseline. -> NB.
+- **Yao et al. 2025, Q-AnoGAN (CIYCEE).** Quantum generator (10/20 qubits, simulator) + classical CNN critic; IEEE-39 voltage magnitude; one injected spike + FDI window, one line outage. Classical AnoGAN shown "comparable" by figure only; no metrics. -> P.
+- **Peng, Qiu & Li 2025, VDAO-QNN (SMC).** Amplitude-encoded QNN, PennyLane simulator; IEC 60870-5-104 dataset, 11 binary attack tasks. Comparators LR, KNN, GNB, ANN (no tree). QNN best in 2/11 rows (ANN or KNN best elsewhere) though abstract says it outperforms classical overall in non-DoS. Ablation of cost function and selection module. Split not described. -> C.
+- **Vasan et al. 2025, quantum stacking ensemble (FSE Companion).** QSVC+VQC+QNN with Random Forest meta-learner that also receives the raw features; MSU/ORNL ICS power data, PCA to 2-6 features, 128-512 samples. Individual quantum models reach F1 = 0 at 512 samples; no classical baseline and no ablation removing quantum inputs, so the gain cannot be attributed to the quantum part. -> NB.
+- **Al-Hawawreh et al. 2025, QRL ransomware (IEEE IoT-J).** EigenGame-PCA to 32 features + 9-qubit, 8-layer hybrid QNN inside deep Q-learning; X-IIoTID (generic IIoT), 5 x 5000 training sets, 4000 test. Comparator: same RL with classical NN [32,256,1024,2]; quantum better on test (figures only). No tree, no tuning parity, simulator. -> Q.
+- **Pornobi & Richard 2026, HQNN vs ANN (Mater. Res. Proc.).** 4-qubit PennyLane HQNN vs 16-8 ANN on MSU/ORNL Kaggle set (4,965 samples, fault vs no-fault, SMOTE, PCA). AUC values differ between abstract (0.7565 vs 0.6763) and Table 3 (0.7533 vs 0.6097). Latency reported (HQNN ~65x slower). -> Q.
+- **Singh 2025, QR-FDRL (AIPE).** Federated TD3 voltage control with Kyber PQC; "QNN-based" FDIA detection 99.3% on modified IEEE-118 / OPAL-RT. QNN architecture, data and execution not described; detection compared with MPC/FedAvg pipelines, not a classical detector. Latency claims (150 ms detection; 1.2-2.1 ms TD3 inference). -> NB, unappraisable.
+- **Jia et al. 2025, 1D-QCNN theft (IESES).** 4-qubit QCNN + FC layers, PennyLane; Irish CER daily profiles with six synthetic attacks (f1-f6). ADASYN applied before the random 80/20 split; per-sample min-max scaling (Eq. 6) appears to make the uniform-scaling attack (f1) identical to its honest profile. Accuracy 87.07%; no classical baseline. -> NB.
+- **Ogiesoba-Eguakun & Rath 2025, stealth attack DG (arXiv 2601.00873).** 3 features, 600 samples (420/180), Qiskit simulator. RBF-SVM 0.839/0.861; VQC 0.606/0.717; hybrid (Pauli-Z features + SVM) 0.856/0.871. Margin = about 3 of 180 test samples; "representative runs" reported; no tree; scaling fit on train only. -> Q (within noise).
+- **Cirillo & Esposito 2025, QAE (AIQxQIA@ECAI, CEUR Vol-4153).** QCNN/QRNN-style QAEs, 4 qubits, unnamed simulator; 2,000-sample MSU/ORNL subset, 80/20. Quantum and one undescribed classical classifier both ~72% accuracy. Read via web fetch summary, not full PDF. -> P.
+
+## Excluded at full text (2)
+- **Massaoudi et al. 2025, MAPINE (RTSI):** quantum-inspired optimiser only selects defence strategies; the detector is a classical PINN + tree ensemble.
+- **Jafari et al. 2024, Quantum Leaps (SGSMA):** QVR on synthetic frequency events (pmuBAGE); physical events only, no labelled detection metric reported.
+
+## Sought, not retrieved (6 new + 2 earlier)
+QANN power theft (10.1016/j.ref.2025.100807); Quantum LSTM load anomaly (10.1007/978-3-031-67195-1_82); LSTM-QEQ (10.1142/S021812662650091X); SFS-QE-SSVR (10.1142/S2010324725400028); QCNN malware, IBM QPU (10.1109/DMC58182.2023.10412597); TAQ-SSFN theft (10.1016/j.compeleceng.2026.110974); Hammadia 2026; Huang 2026.

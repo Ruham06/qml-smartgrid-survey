@@ -13,6 +13,11 @@
 \newcommand{\todo}[1]{\textcolor{red}{[#1]}}
 \newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
 \renewcommand{\arraystretch}{1.12}
+\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\dblfloatpagefraction}{0.6}
+\renewcommand{\floatpagefraction}{0.6}
 
 \begin{document}
 
@@ -24,7 +29,7 @@
 \maketitle
 
 \begin{abstract}
-Quantum machine learning (QML) is increasingly proposed for detecting cyber-attacks on smart grids, often with reported accuracies above 95\%. This review asks whether the published evidence supports such claims. We appraised the full text of 40 works: 14 smart-grid security studies, 13 network, IoT and industrial-control intrusion-detection studies that serve as the nearest comparators, 10 theory and benchmarking papers, and 3 prior reviews. Each empirical study was coded against seven design safeguards: a tuned tree-ensemble comparator, an equal tuning budget, a leakage-controlled split, a quantum-layer ablation, adversarial evaluation, latency reporting and execution on a real quantum processor. Twelve of the 27 empirical studies report a quantum benefit; only one of them includes a tuned tree-ensemble comparator, and none uses a leakage-controlled split. The two studies that apply both safeguards find that tuned classical models match or exceed the quantum models. No smart-grid attack-detection study ran on quantum hardware, and the only latency figures come from classically simulated circuits, one of which exceeds the protection decision window it cites. Robustness claims rest mostly on white-box attacks against simulators, and the one study that tested both white-box and transferred attacks shows that transfer-only results overstate quantum robustness. We trace these gaps to five recurring validity threats and convert them into a deployment-gated evaluation protocol that states, for each stage from offline benchmarking to protection-adjacent use, the evidence required, the acceptance criterion, the decision authority and the rollback path.
+Quantum machine learning (QML) is increasingly proposed for detecting cyber-attacks on smart grids, often with reported accuracies above 95\%. This review asks whether the published evidence supports such claims. Combining a logged Scopus and arXiv search (418 records) with citation searching, we appraised the full text of 50 works: 24 smart-grid security studies, 13 network, IoT and industrial-control intrusion-detection studies that serve as the nearest comparators, 10 theory and benchmarking papers, and 3 prior reviews. Each empirical study was coded against seven design safeguards: a tuned tree-ensemble comparator, an equal tuning budget, a leakage-controlled split, a quantum-layer ablation, adversarial evaluation, latency reporting and execution on a real quantum processor. Fifteen of the 37 empirical studies report a quantum benefit; only one of them includes a tuned tree-ensemble comparator, and none uses a leakage-controlled split. The two studies that apply both safeguards find that tuned classical models match or exceed the quantum models. No retrieved smart-grid attack-detection study ran on quantum hardware, and the only latency figures come from classically simulated circuits, one of which exceeds the protection decision window it cites. Robustness claims rest mostly on white-box attacks against simulators, and the one study that tested both white-box and transferred attacks shows that transfer-only results overstate quantum robustness. We trace these gaps to five recurring validity threats and convert them into a deployment-gated evaluation protocol that states, for each stage from offline benchmarking to protection-adjacent use, the evidence required, the acceptance criterion, the decision authority and the rollback path.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -34,7 +39,7 @@ Quantum machine learning, smart grid, intrusion detection, false data injection,
 \section{Introduction}
 \IEEEPARstart{A}{ttack} detectors in smart grids act on measurements that drive protection and control. A false negative can let a false-data-injection attack (FDIA) trip a transformer; a false positive can block a genuine fault trip. Grid detectors are therefore judged by more than accuracy: by false-alarm rate at a fixed operating point, by latency against protection windows, by behaviour under unseen attacks and adaptive adversaries, and by whether an operator can roll them back.
 
-QML has entered this space through quantum kernels, variational quantum classifiers (VQCs), quantum convolutional layers and quantum-inspired optimizers \cite{havlicek2019,schuld2019,cerezo2021}. Its proposed applications include relay FDIA detection \cite{saber2026,hammadia2025}, electricity-theft detection \cite{blazakis2025,charnaux2026,xue2021}, DDoS detection on grid communications \cite{said2023,said2024}, industrial-control anomaly detection \cite{ngo2026,islam2026}, and security-relevant stability assessment \cite{zhou2021,li2025qsta}. Many of these papers report accuracies between 94\% and 99.9\%.
+QML has entered this space through quantum kernels, variational quantum classifiers (VQCs), quantum convolutional layers and quantum-inspired optimizers \cite{havlicek2019,schuld2019,cerezo2021}. Its proposed applications include relay FDIA detection \cite{saber2026,hammadia2025}, electricity-theft detection \cite{blazakis2025,charnaux2026,xue2021}, DDoS detection on grid communications \cite{said2023,said2024}, industrial-control anomaly detection \cite{ngo2026,islam2026,peng2025vdao}, synchrophasor anomaly detection \cite{barati2026,yao2025qgan}, ransomware detection \cite{alhawawreh2025}, and security-relevant stability assessment \cite{zhou2021,li2025qsta}. Many of these papers report accuracies between 94\% and 99.9\%.
 
 Existing reviews do not test whether these results hold up. A smart-grid attack-detection survey maps threats and classical detectors \cite{vigneshwaran2026}. A systematic survey of QML for network intrusion detection catalogues 25 studies and notes that most use simulators and legacy datasets \cite{kaissar2026}. A broad review of quantum computing for grid operations treats anomaly detection as one application among many \cite{ullah2026}. None of them asks whether the comparisons behind the reported numbers would survive a tuned classical baseline, a split that prevents leakage, or an ablation of the quantum layer. Recent benchmarking work shows that these choices can reverse a conclusion \cite{bowles2024,islam2026,gillani2026}. Table~\ref{tab:prior} sets out the difference in scope.
 
@@ -50,7 +55,7 @@ Review & Scope & Evidence handling & Not addressed \\
 Vigneshwaran \cite{vigneshwaran2026} & Smart-grid attack detection, layer by layer & Threat mapping; datasets; power-system metrics & Quality of QML evidence \\
 Kaissar \cite{kaissar2026} & QML for network IDS; 25 studies to Jan.\ 2026 & PRISMA; algorithms, datasets, metrics catalogued & Baselines, leakage, attribution; grid tasks \\
 Ullah \cite{ullah2026} & Quantum computing across grid operations & Applications and platforms & Security evidence appraisal \\
-This review & QML for grid attack detection, with network evidence as comparator & Full-text coding of 27 studies on 7 safeguards; theory as test & -- \\
+This review & QML for grid attack detection, with network evidence as comparator & Logged search; full-text coding of 37 studies on 7 safeguards; theory as test & -- \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -63,7 +68,7 @@ This review addresses four research questions (RQs):
 \item \textbf{RQ4:} Is there evidence on adversarial robustness, latency and hardware feasibility sufficient to justify operational use?
 \end{itemize}
 
-Our contributions are threefold. First, we provide a design-level appraisal of 27 empirical studies, each read in full and coded against seven safeguards (Fig.~\ref{fig:evmap}), rather than a catalogue of models. Second, we quantify the gap between claims and controls: of 12 studies claiming a quantum benefit, one has a tuned tree-ensemble comparator and none a leakage-controlled split, while both studies with these controls find no quantum advantage. Third, we derive a deployment-gated protocol (Table~\ref{tab:gates}) and a minimum reporting standard (Table~\ref{tab:threats}) that a grid operator or reviewer can apply to future QML detectors.
+Our contributions are threefold. First, we provide a design-level appraisal of 37 empirical studies, each read in full and coded against seven safeguards (Fig.~\ref{fig:evmap}), rather than a catalogue of models. Second, we quantify the gap between claims and controls: of 15 studies claiming a quantum benefit, one has a tuned tree-ensemble comparator and none a leakage-controlled split, while both studies with these controls find no quantum advantage. Third, we derive a deployment-gated protocol (Table~\ref{tab:gates}) and a minimum reporting standard (Table~\ref{tab:threats}) that a grid operator or reviewer can apply to future QML detectors.
 
 Section~\ref{sec:method} describes the review method. Section~\ref{sec:background} states the theoretical limits needed to read the evidence. Sections~\ref{sec:rq1}--\ref{sec:rq4} answer the RQs. Section~\ref{sec:framework} presents the protocol, Section~\ref{sec:agenda} the research agenda, and Section~\ref{sec:limits} the limitations of this review.
 
@@ -74,34 +79,43 @@ We followed the PRISMA 2020 reporting items that apply to a focused review \cite
 \begin{quote}\footnotesize\ttfamily\raggedright
 TITLE-ABS-KEY(quantum OR QML OR QSVM OR VQC OR QCNN OR QNN) AND TITLE-ABS-KEY("smart grid" OR "power grid" OR "power system" OR microgrid* OR substation* OR "state estimation" OR "power transmission" OR "power distribution" OR "advanced metering" OR "smart meter" OR AMI OR "net metering" OR "electricity theft" OR "energy theft" OR "differential relay" OR "protective relay") AND TITLE-ABS-KEY(intrus* OR "false data injection" OR FDIA OR cyberattack* OR "cyber attack" OR cybersecurity OR "cyber security" OR "denial of service" OR DDoS OR anomal* OR theft OR tamper* OR "false trip")
 \end{quote}
-\noindent Because many QML-IDS studies appear first as preprints, the arXiv API was queried on the same date with the same three concept groups in the abstract field (wildcards removed, as the API does not support them), returning 14 records. Backward and forward citation searching was then run from seed papers \cite{saber2026,islam2026,kaissar2026}.
+\noindent Because many QML-IDS studies appear first as preprints, the arXiv API was queried on the same date with the same three concept groups in the abstract field (wildcards removed, as the API does not support them), returning 14 records. In parallel, targeted and backward--forward citation searching from seed papers \cite{saber2026,islam2026,kaissar2026} identified 51 candidate reports, to which one smart-grid survey from earlier work \cite{vigneshwaran2026} was added.
 
-A report was eligible if it (i) applied QML, hybrid quantum--classical or quantum-inspired learning to attack or anomaly detection in power systems, network, IoT or industrial control systems; or (ii) established a theoretical or benchmarking result that bears on such claims; and (iii) was available in full text. Of 51 candidate reports, 12 could not be retrieved in full: 11 were access-restricted and one could not be obtained. All 39 retrieved reports met the criteria. One further smart-grid survey \cite{vigneshwaran2026}, obtained in earlier work, was added, giving 40 works (Fig.~\ref{fig:prisma}).
+A report was eligible if it (i) applied QML, hybrid quantum--classical or quantum-inspired learning to attack or anomaly detection in power systems, network, IoT or industrial control systems; or (ii) established a theoretical or benchmarking result that bears on such claims; and (iii) was available in full text. For the database records, eligibility was restricted to (i) in power and energy systems. After removing five arXiv records duplicated in Scopus, one reader screened the titles, abstracts and keywords of 413 records and excluded 372: quantum used only for cryptography or communication (130), reviews or book chapters (104), proceedings front matter (65), unrelated topics (27), classical detection only (22), QML without a detection task (18) and non-power settings (6). Of the 30 eligible records, 10 were already in the corpus, eight could not be retrieved and 12 were assessed in full; two were excluded because the quantum-inspired component only selected defence strategies \cite{massaoudi2025} or the study reported no detection metric \cite{jafari2024}. Eleven further records whose abstracts left eligibility unclear were not assessed in full; they are listed in the repository with the screening decisions. Of the 52 reports from other methods, 12 could not be retrieved (11 access-restricted, two of them also found in Scopus) and all 40 retrieved reports met the criteria, 10 of them also found in the database search. The review therefore includes 50 works (Fig.~\ref{fig:prisma}).
 
 \begin{figure}[t]
 \centering
-\footnotesize
+\scriptsize
 \resizebox{\columnwidth}{!}{%
-\begin{tikzpicture}[node distance=3.2mm, box/.style={draw, rounded corners=1pt, align=center, text width=3.05cm, inner sep=2pt}, side/.style={draw, align=left, text width=2.75cm, inner sep=2.5pt}, >=Stealth]
-\node[box] (id) {Records from Scopus\\ n = 404 (17 Dec.\ 2026);\\ arXiv n = 14;\\ citation searching \todo{n = [ ]}};
-\node[box, below=of id] (scr) {Candidate reports screened\\ (title/abstract) \todo{n = [ ]}};
-\node[box, below=of scr] (sought) {Reports sought for retrieval\\ n = 51};
-\node[side, right=3mm of sought] (nr) {Not retrieved: n = 12\\ (11 access-restricted, 1 not obtained)};
-\node[box, below=of sought] (el) {Full texts assessed\\ n = 39};
-\node[side, right=3mm of el] (oth) {Added from earlier work: n = 1 (prior survey)};
-\node[box, below=of el] (inc) {Included: n = 40\\ Tier A 14 $\cdot$ Tier B 13 $\cdot$ Tier C 10 $\cdot$ reviews 3};
-\draw[->] (id) -- (scr); \draw[->] (scr) -- (sought); \draw[->] (sought) -- (el); \draw[->] (el) -- (inc);
-\draw[->] (sought) -- (nr); \draw[->] (oth.south) |- (inc.east);
+\begin{tikzpicture}[box/.style={draw, rounded corners=1pt, align=center, text width=2.7cm, minimum height=0.85cm, inner sep=2pt}, side/.style={draw, align=center, text width=2.3cm, minimum height=0.85cm, inner sep=2pt}, >=Stealth]
+\node[font=\bfseries] at (2.95,0.9) {Databases};
+\node[font=\bfseries] at (7.6,0.9) {Other methods};
+\node[box] (id) at (1.5,0) {Scopus n = 404\\ arXiv n = 14};
+\node[side] (dup) at (4.5,0) {Duplicates removed\\ n = 5};
+\node[box] (scr) at (1.5,-1.4) {Records screened\\ n = 413};
+\node[side] (ex1) at (4.5,-1.4) {Excluded n = 372\\ Unclear, not assessed n = 11};
+\node[box] (sought) at (1.5,-2.8) {Eligible n = 30\\ (already in corpus 10)};
+\node[side] (nr) at (4.5,-2.8) {Not retrieved\\ n = 8};
+\node[box] (el) at (1.5,-4.2) {New full texts\\ assessed n = 12};
+\node[side] (ex2) at (4.5,-4.2) {Excluded n = 2};
+\node[box] (dbinc) at (1.5,-5.6) {New from databases\\ n = 10};
+\node[box] (oid) at (7.6,0) {Targeted and citation searching n = 51;\\ earlier work n = 1};
+\node[box] (osought) at (7.6,-2.1) {Reports sought n = 52\\ Not retrieved n = 12};
+\node[box] (oinc) at (7.6,-4.2) {Assessed and eligible n = 40 (10 also from databases)};
+\node[draw, rounded corners=1pt, align=center, text width=7.6cm, inner sep=3pt] (inc) at (4.55,-7.0) {Included: n = 50 \quad (Tier A 24 $\cdot$ Tier B 13 $\cdot$ Tier C 10 $\cdot$ reviews 3)};
+\draw[->] (id) -- (dup); \draw[->] (id) -- (scr); \draw[->] (scr) -- (ex1); \draw[->] (scr) -- (sought); \draw[->] (sought) -- (nr); \draw[->] (sought) -- (el); \draw[->] (el) -- (ex2); \draw[->] (el) -- (dbinc);
+\draw[->] (oid) -- (osought); \draw[->] (osought) -- (oinc);
+\draw[->] (dbinc.south) -- (dbinc.south |- inc.north); \draw[->] (oinc.south) -- (oinc.south |- inc.north);
 \end{tikzpicture}}
-\caption{PRISMA 2020 flow of the review. Red fields are to be completed if a logged database search is run.}
+\caption{PRISMA 2020 flow, 17 December 2026. Database exclusions: quantum used only for cryptography or communication 130, reviews 104, proceedings front matter 65, off-topic 27, classical detection only 22, no detection task 18, not a power setting 6; full-text exclusions: no quantum detector 1, no detection metric 1. Two unretrieved reports were found by both routes. Reports found by both routes are counted once among the 50 included works.}
 \label{fig:prisma}
 \end{figure}
 
 \subsection{Tiered corpus}
-The corpus is organised in tiers so that grid claims are read against the evidence most able to test them (Table~\ref{tab:corpus}). Tier A holds the 14 smart-grid security studies. Tier B holds 13 network, IoT and industrial-control intrusion-detection studies; they use the same model families and supply the strongest controlled comparisons. Tier C holds 10 theory and benchmarking papers that define when a quantum advantage is possible. Three prior reviews position the contribution.
+The corpus is organised in tiers so that grid claims are read against the evidence most able to test them (Table~\ref{tab:corpus}). Tier A holds the 24 smart-grid security studies. Tier B holds 13 network, IoT and industrial-control intrusion-detection studies; they use the same model families and supply the strongest controlled comparisons. Tier C holds 10 theory and benchmarking papers that define when a quantum advantage is possible. Three prior reviews position the contribution.
 
 \begin{table}[t]
-\caption{Tiered corpus of 40 full-text works}
+\caption{Tiered corpus of 50 full-text works}
 \label{tab:corpus}
 \centering
 \footnotesize
@@ -109,7 +123,7 @@ The corpus is organised in tiers so that grid claims are read against the eviden
 \toprule
 Tier & n & Scope & Works \\
 \midrule
-A & 14 & Smart-grid security & \cite{saber2026,hammadia2025,xue2021,blazakis2025,said2023,said2024,charnaux2026,cheng2025,islam2026,ngo2026,addo2025,nader2023,zhou2021,li2025qsta} \\
+A & 24 & Smart-grid security & \cite{saber2026,hammadia2025,xue2021,blazakis2025,said2023,said2024,charnaux2026,cheng2025,islam2026,ngo2026,addo2025,nader2023,zhou2021,li2025qsta,barati2026,yao2025qgan,peng2025vdao,vasan2025,alhawawreh2025,pornobi2026,singh2025qrfdrl,jia2025qcnn,ogiesoba2025,cirillo2025qae} \\
 B & 13 & Network, IoT, ICS intrusion detection & \cite{kukliansky2024,cirillo2026,abreu2024,gouveia2020,danasabe2026,gillani2026,chakraborty2026,mahmoud2026,bhatnagar2026,wang2025qcnn,ciuonzo2026,kadi2025,cultice2024} \\
 C & 10 & Theory, benchmarking, robustness & \cite{havlicek2019,mcclean2018,huang2021,thanasilp2024,bowles2024,cerezo2021,perezsalinas2020,kubler2021,schuld2019,west2023} \\
 Reviews & 3 & Positioning & \cite{kaissar2026,ullah2026,vigneshwaran2026} \\
@@ -118,7 +132,7 @@ Reviews & 3 & Positioning & \cite{kaissar2026,ullah2026,vigneshwaran2026} \\
 \end{table}
 
 \subsection{Appraisal}
-For each of the 27 empirical studies we extracted the task, data provenance, model, execution backend, comparators, split, tuning procedure, robustness tests, latency and headline result. Each was then coded against seven safeguards adapted from security-ML practice \cite{arp2022} and recent QML benchmarking \cite{bowles2024,islam2026}:
+For each of the 37 empirical studies we extracted the task, data provenance, model, execution backend, comparators, split, tuning procedure, robustness tests, latency and headline result. Each was then coded against seven safeguards adapted from security-ML practice \cite{arp2022} and recent QML benchmarking \cite{bowles2024,islam2026}:
 \begin{enumerate}
 \item \emph{Tree comparator}: an in-study, tuned random-forest or gradient-boosting model, the strongest classical family on tabular attack data in the controlled studies \cite{islam2026,gillani2026,chakraborty2026}.
 \item \emph{Equal budget}: the same tuning budget for quantum and classical models.
@@ -128,12 +142,12 @@ For each of the 27 empirical studies we extracted the task, data provenance, mod
 \item \emph{Latency}: a measured detection or inference time.
 \item \emph{QPU}: execution on a real quantum processor.
 \end{enumerate}
-A safeguard was coded present only if the paper's own text reports it. The outcome was coded against the strongest in-study classical comparator: quantum better, parity, classical better, or no matched classical comparator. The coded matrix, extraction notes and search log are available at \url{https://github.com/Ruham06/qml-smartgrid-survey}.
+A safeguard was coded present only if the paper's own text reports it. One reader coded all studies; one paper \cite{cirillo2025qae} was coded from its published text as retrieved online rather than from a stored PDF. The outcome was coded against the strongest in-study classical comparator: quantum better, parity, classical better, or no matched classical comparator. The coded matrix, extraction notes and search log are available at \url{https://github.com/Ruham06/qml-smartgrid-survey}.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{fig_evidence_map.png}
-\caption{Evidence map of the 27 empirical studies. Filled squares mark safeguards that the paper's own text reports; open squares mark their absence. Top row: outcome against the strongest in-study classical comparator (Q quantum better, = parity, C classical better, -- no matched classical comparator). Studies are grouped by tier and ordered by outcome.}
+\caption{Evidence map of the 37 empirical studies. Filled squares mark safeguards that the paper's own text reports; open squares mark their absence. Top row: outcome against the strongest in-study classical comparator (Q quantum better, = parity, C classical better, -- no matched classical comparator). Studies are grouped by tier and ordered by outcome.}
 \label{fig:evmap}
 \end{figure*}
 
@@ -155,13 +169,13 @@ These results imply that an empirical claim of quantum benefit on classical grid
 \section{RQ1: Tasks, Data and Execution Settings}\label{sec:rq1}
 
 \subsection{Tasks}
-The 14 Tier A studies cover six tasks (Table~\ref{tab:tierA}): relay FDIA versus fault discrimination \cite{saber2026,hammadia2025}, electricity theft \cite{xue2021,blazakis2025,charnaux2026}, DDoS on grid communications \cite{said2023,said2024}, intrusion detection framed as grid security \cite{cheng2025}, industrial-control attack classification \cite{islam2026,ngo2026}, anomaly detection in multi-agent DER systems \cite{addo2025} or on quantum data \cite{nader2023}, and stability assessment, including under adversarial attack \cite{zhou2021,li2025qsta}. State-estimation FDIA, the most studied grid-security problem in classical work, is represented by no retrieved QML study; the closest report was access-restricted \cite{huang2026}.
+The 24 Tier A studies cover seven tasks (Table~\ref{tab:tierA}): FDIA detection at relays, distributed generation or the transmission grid \cite{saber2026,hammadia2025,ogiesoba2025,singh2025qrfdrl}, electricity theft \cite{xue2021,blazakis2025,charnaux2026,jia2025qcnn}, DDoS and ransomware on grid communications \cite{said2023,said2024,alhawawreh2025}, intrusion detection framed as grid security \cite{cheng2025}, industrial-control attack classification \cite{islam2026,ngo2026,peng2025vdao,vasan2025,pornobi2026,cirillo2025qae}, synchrophasor and other anomaly detection \cite{barati2026,yao2025qgan,addo2025,nader2023}, and stability assessment, including under adversarial attack \cite{zhou2021,li2025qsta}. State-estimation FDIA, the most studied grid-security problem in classical work, is represented by no retrieved QML study; the closest report was access-restricted \cite{huang2026}.
 
-\begin{table*}[t]
+\begin{table*}[!tp]
 \caption{Smart-grid (Tier A) QML studies: design and main validity threat}
 \label{tab:tierA}
 \centering
-\footnotesize
+\scriptsize
 \begin{tabular}{@{}P{1.55cm}P{1.7cm}P{2.7cm}P{2.75cm}P{3.2cm}P{4.1cm}@{}}
 \toprule
 Study & Task & Data & Quantum model; execution & Strongest classical comparator & Reported result; main threat to validity \\
@@ -180,15 +194,25 @@ Addo \cite{addo2025} & DER anomalies & Synthetic & Federated 8-qubit VQC; noisel
 Nader \cite{nader2023} & Anomaly & Quantum-generated data & QML; simulated & Classical learners & $>$25 points gain on purpose-built quantum data only \\
 Zhou \cite{zhou2021} & Transient stability & Simulated systems & qTSA on \emph{ibmq\_boeblingen} & DNN, SVM & 0.9530 vs 0.9560 (NPCC); parity on hardware \\
 QSTAformer \cite{li2025qsta} & Voltage stability & IEEE 39-bus & 8-qubit PQC in transformer; noiseless & Classical DL & 0.9985 clean; $\sim$20\% under C\&W without adversarial training \\
+Ogiesoba \cite{ogiesoba2025} & Stealth FDIA on DG & 600 simulated samples, 3 features; random 70/30 & VQC; Pauli-$Z$ features into SVM, 3 qubits; simulated & RBF-SVM & 0.856 vs 0.839 accuracy, about 3 of 180 test samples; ``representative runs''; preprint \\
+QR-FDRL \cite{singh2025qrfdrl} & FDIA in voltage control & Modified IEEE 118-bus; OPAL-RT & ``QNN-based'' detector, not described & MPC and FedAvg pipelines & 99.3\% detection; circuit, data and execution unreported \\
+Jia \cite{jia2025qcnn} & Theft & Irish CER profiles, 6 synthetic attacks; ADASYN before random 80/20 & 4-qubit 1D-QCNN; simulated & None & 87.07\%; oversampling before split; per-sample scaling erases the uniform-scaling attack \\
+Al-Hawawreh \cite{alhawawreh2025} & Ransomware & X-IIoTID (generic IIoT), 5$\times$5{,}000 train, 4{,}000 test & 9-qubit QNN in deep Q-learning; simulated & Same RL with classical NN & Better test F1 (figures only); no tree; generic data \\
+VDAO-QNN \cite{peng2025vdao} & ICS attacks & IEC 60870-5-104, 11 binary tasks & Amplitude-encoded QNN; simulated & LR, KNN, GNB, ANN & Best in 2 of 11 tasks, though the abstract claims overall superiority on non-DoS attacks \\
+Vasan \cite{vasan2025} & ICS attacks & MSU/ORNL, 128--512 samples, PCA to 2--6 & QSVC+VQC+QNN stacked by RF that also sees raw features; simulated & None classical & Ensemble 0.84--0.91 acc.; members reach F1 = 0 at 512 samples; gain not attributable \\
+Pornobi \cite{pornobi2026} & ICS faults/attacks & MSU/ORNL, 4{,}965 rows; SMOTE; PCA & 4-qubit HQNN; simulated & 16--8 ANN & AUC 0.753 vs 0.610 (table) but 0.757 vs 0.676 (abstract); weak ANN; 65$\times$ slower \\
+Cirillo \cite{cirillo2025qae} & ICS attacks & MSU/ORNL, 2{,}000 rows, 80/20 & Quantum autoencoders, 4 qubits; simulated & One undescribed classifier & Both $\sim$72\%; no exact values \\
+QuanoPMU \cite{barati2026} & PMU anomalies & SGSMA IEEE 39-bus; stratified random 70/30 & Training-free random QAE + SWAP test; 3 qubits; simulated & Trained QNN only & AUC 0.563, recall 8.4\%; no classical baseline \\
+Yao \cite{yao2025qgan} & PMU anomalies & IEEE 39-bus, one FDI window and one outage & Quantum generator in AnoGAN; simulated & Classical AnoGAN & ``Comparable'' by plot; no metrics \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
 \subsection{Data provenance}
-Grid-specific data are scarce, and several Tier A studies substitute data whose provenance does not match the claim. Three use generic network benchmarks under a grid framing \cite{said2023,said2024,cheng2025}. The most serious case describes KDD Cup 1999 as a ``power grid intrusion detection dataset'' containing grid operating states and sensor data \cite{cheng2025}; it is a network-traffic benchmark whose redundancy problems are long documented \cite{tavallaee2009}. Three studies use synthetic data \cite{blazakis2025,charnaux2026,addo2025}, four use power-system simulations \cite{saber2026,hammadia2025,zhou2021,li2025qsta}, and three use recorded utility or testbed data \cite{xue2021,islam2026,ngo2026}. The largest recorded-data study uses fewer than 1\% of the available consumers \cite{xue2021}.
+Grid-specific data are scarce, and several Tier A studies substitute data whose provenance does not match the claim. Four use generic network or IIoT benchmarks under a grid framing \cite{said2023,said2024,cheng2025,alhawawreh2025}. The most serious case describes KDD Cup 1999 as a ``power grid intrusion detection dataset'' containing grid operating states and sensor data \cite{cheng2025}; it is a network-traffic benchmark whose redundancy problems are long documented \cite{tavallaee2009}. Four studies use synthetic data or synthetic attacks \cite{blazakis2025,charnaux2026,addo2025,jia2025qcnn}, eight use power-system simulations \cite{saber2026,hammadia2025,zhou2021,li2025qsta,ogiesoba2025,singh2025qrfdrl,barati2026,yao2025qgan}, and seven use recorded utility, protocol or testbed data \cite{xue2021,islam2026,ngo2026,peng2025vdao,vasan2025,pornobi2026,cirillo2025qae}. The largest recorded-data study uses fewer than 1\% of the available consumers \cite{xue2021}. Five studies draw on the same MSU/ORNL testbed family \cite{islam2026,ngo2026,vasan2025,pornobi2026,cirillo2025qae}; only one holds out recording files, and it finds no quantum advantage \cite{islam2026}, whereas two of the four row-split studies report one \cite{ngo2026,pornobi2026}.
 
 \subsection{Execution}
-Across the 27 empirical studies, 17 ran on noiseless simulators, 6 on noisy simulators or fake backends, 3 on real quantum processors and 1 used a quantum-inspired classical algorithm (Fig.~\ref{fig:evmap}). The only Tier A hardware run is a stability-assessment study \cite{zhou2021}; no smart-grid attack-detection study executed on a quantum processor. The two studies that report hardware-in-the-loop (HIL) validation simulate the quantum circuits on a classical CPU or GPU \cite{saber2026,hammadia2025}; HIL here tests the communication pipeline, not quantum execution.
+Across the 37 empirical studies, 27 ran on noiseless simulators (one does not describe its execution at all \cite{singh2025qrfdrl}), 6 on noisy simulators or fake backends, 3 on real quantum processors and 1 used a quantum-inspired classical algorithm (Fig.~\ref{fig:evmap}). The only Tier A hardware run is a stability-assessment study \cite{zhou2021}; no retrieved smart-grid attack-detection study executed on a quantum processor. One unretrieved conference paper reports QCNN malware detection for smart-grid devices on an IBM processor in its abstract; its design could not be appraised. The two studies that report hardware-in-the-loop (HIL) validation simulate the quantum circuits on a classical CPU or GPU \cite{saber2026,hammadia2025}; HIL here tests the communication pipeline, not quantum execution.
 
 \subsection{Metrics versus grid requirements}
 Grid detection tasks differ in when a decision is needed and which error is costly (Table~\ref{tab:req}). For a differential relay, blocking a genuine fault trip is the critical error, and the decision must fit the protection window; the relay studies report fault recall and specificity alongside accuracy, which is the right direction \cite{saber2026,hammadia2025}. Most other studies report accuracy or F1 on balanced or resampled data, which hides the false-alarm rate that governs operator workload. Operating-point and calibration results appear in only a few network studies: true-positive rate at 0.1\% and 1\% FPR \cite{bhatnagar2026}, detection at 1\% FPR \cite{gillani2026}, and calibration error \cite{danasabe2026,gillani2026,ciuonzo2026}. In Tier A, only one study reports detection and false-alarm rates at a validation-fitted 1\% false-positive rate \cite{islam2026}; another reports FPR beside F1 without fixing an operating point \cite{addo2025}.
@@ -211,11 +235,11 @@ Stability assessment & Before or just after a contingency & Unstable case labell
 \end{tabular}
 \end{table}
 
-\emph{Answer to RQ1:} The evidence covers relay FDIA, theft, DDoS and ICS attacks, but rests on simulated circuits, small or synthetic data, and in three of 14 grid studies on generic network data under a grid label. It contains no hardware evidence for grid attack detection, no retrieved study of state-estimation FDIA, and only one grid result at a fixed false-alarm budget.
+\emph{Answer to RQ1:} The evidence covers FDIA, theft, DDoS, ransomware, PMU anomalies and ICS attacks, but rests on simulated circuits, small or synthetic data, and in four of 24 grid studies on generic network data under a grid label. It contains no appraisable hardware evidence for grid attack detection, no retrieved study of state-estimation FDIA, and only one grid result at a fixed false-alarm budget.
 
 \section{RQ2: Do the Comparisons Support an Advantage?}\label{sec:rq2}
 
-Twelve of the 27 studies report that the quantum model outperforms its classical comparator, four report parity, six report that classical models are better, and five have no matched classical comparator (Fig.~\ref{fig:evmap}). The direction of the result tracks the strength of the controls: of the 12 positive studies, one includes a tuned tree ensemble \cite{danasabe2026} and none uses a leakage-controlled split; of the six negative studies, five include tree ensembles. Only two studies apply both safeguards \cite{islam2026,gillani2026}, and both find no quantum advantage. Table~\ref{tab:controlled} lists the controlled comparisons. Three validity threats explain most of the gap.
+Fifteen of the 37 studies report that the quantum model outperforms its classical comparator, six report parity, seven report that classical models are better, and nine have no matched classical comparator (Fig.~\ref{fig:evmap}). The direction of the result tracks the strength of the controls: of the 15 positive studies, one includes a tuned tree ensemble \cite{danasabe2026} and none uses a leakage-controlled split; of the seven negative studies, five include tree ensembles. Only two studies apply both safeguards \cite{islam2026,gillani2026}, and both find no quantum advantage. Table~\ref{tab:controlled} lists the controlled comparisons. Three validity threats explain most of the gap.
 
 \begin{table}[t]
 \caption{Head-to-head results in studies with tuned classical comparators}
@@ -265,22 +289,22 @@ Gouveia \cite{gouveia2020} & NSL-KDD, UNSW & Quantum-assisted unsupervised model
 \end{table*}
 
 \subsection{Threat 1: weak or missing classical comparators}
-Gradient-boosted trees and random forests are the strongest families on tabular attack data in every study that tuned them \cite{islam2026,gillani2026,chakraborty2026,cirillo2026,mahmoud2026}. Eleven of the 12 positive studies omit them. Their comparators are instead an untuned SVM \cite{said2023}, a single decision tree \cite{cheng2025}, a classical CNN \cite{wang2025qcnn}, deep networks \cite{ngo2026,addo2025,li2025qsta}, an SVM at matched qubit count \cite{cultice2024}, or other quantum models \cite{bhatnagar2026}. In the relay study whose gains are largest, the classical MLP baseline reaches only 0.67 accuracy on a binary task \cite{saber2026}, so the improvement to 0.936 measures the repair of a weak baseline as much as any contribution of the quantum layer.
+Gradient-boosted trees and random forests are the strongest families on tabular attack data in every study that tuned them \cite{islam2026,gillani2026,chakraborty2026,cirillo2026,mahmoud2026}. Fourteen of the 15 positive studies omit them. Their comparators are instead an untuned SVM \cite{said2023} or RBF-SVM \cite{ogiesoba2025}, a single decision tree \cite{cheng2025}, a classical CNN \cite{wang2025qcnn}, deep networks \cite{ngo2026,addo2025,li2025qsta,alhawawreh2025}, a two-layer ANN of 16 and 8 units \cite{pornobi2026}, an SVM at matched qubit count \cite{cultice2024}, or other quantum models \cite{bhatnagar2026}. In the relay study whose gains are largest, the classical MLP baseline reaches only 0.67 accuracy on a binary task \cite{saber2026}, so the improvement to 0.936 measures the repair of a weak baseline as much as any contribution of the quantum layer. Where a margin exists it is often within noise: in the stealth-attack study the hybrid model beats an RBF-SVM by 0.017 accuracy on 180 test samples, about three samples, from runs described as representative \cite{ogiesoba2025}. Two studies state claims that their own tables do not support: an IEC~104 study reports overall superiority on non-DoS attacks while its QNN is best in two of 11 tasks \cite{peng2025vdao}, and a testbed study gives different AUC values for both models in its abstract and its results table \cite{pornobi2026}.
 
 \subsection{Threat 2: unequal tuning effort}
 Quantum models are often searched more thoroughly than their comparators. In one relay study the VQC depth was swept over 11 values and combined into ensembles of up to five circuits, while the LSTM, FNN and CNN baselines used hidden size 4 and five training epochs \cite{hammadia2025}. The theft study tuned by trial and error \cite{blazakis2025}. Three studies state an equal budget \cite{islam2026,gillani2026,addo2025}; when it is enforced with tree comparators, the advantage disappears \cite{islam2026,gillani2026}.
 
 \subsection{Threat 3: leakage through the split}
-Grid and ICS datasets contain near-duplicate rows from the same recording. On the MSU/ORNL testbed, a random row split raises tuned LightGBM macro-F1 from 0.594 to 0.905 \cite{islam2026}. A study on the same dataset family reports a quantum advantage under a row-level 70/30 split and without tree comparators \cite{ngo2026}; that advantage is untested under the conditions that removed it elsewhere. In network data, random cross-validation overstates novel-attack detection by about 20 F1 points \cite{gillani2026}, and one benchmark issued a correction after finding leakage that changes its results \cite{mahmoud2026}. Only three studies use a source-, file- or time-based hold-out \cite{islam2026,gillani2026,ciuonzo2026}.
+Grid and ICS datasets contain near-duplicate rows from the same recording. On the MSU/ORNL testbed, a random row split raises tuned LightGBM macro-F1 from 0.594 to 0.905 \cite{islam2026}. A study on the same dataset family reports a quantum advantage under a row-level 70/30 split and without tree comparators \cite{ngo2026}; that advantage is untested under the conditions that removed it elsewhere. In network data, random cross-validation overstates novel-attack detection by about 20 F1 points \cite{gillani2026}, and one benchmark issued a correction after finding leakage that changes its results \cite{mahmoud2026}. Leakage also enters before the split. One theft study generates synthetic honest profiles with ADASYN and only then splits rows at random, so interpolated neighbours of test samples are in training \cite{jia2025qcnn}; it also scales each profile by its own minimum and maximum, which appears to make its uniform-scaling theft attack identical to the honest profile it was derived from. A PMU study splits a continuous recording at random \cite{barati2026}. Only three studies use a source-, file- or time-based hold-out \cite{islam2026,gillani2026,ciuonzo2026}.
 
 \emph{Answer to RQ2:} No. Positive results come from designs that lack tuned tree comparators, equal tuning or leakage control; the studies that apply these controls report parity or classical superiority. The closest to a positive controlled result is parity on hardware for stability assessment \cite{zhou2021} and on random splits for theft \cite{blazakis2025}.
 
 \section{RQ3: Can Reported Gains Be Attributed to the Quantum Component?}\label{sec:rq3}
 
-Six studies include an ablation or a matched classical surrogate. Their results show why attribution is the next test after a fair comparison.
+Seven studies include an ablation or a matched classical surrogate. Their results show why attribution is the next test after a fair comparison.
 
 \subsection{Threat 4: gains from the classical pipeline}
-Hybrid models place classical preprocessing before and classical learners after the circuit. An attribution audit with parameter-matched controls and a random-feature surrogate assigned the apparent quantum gains on four NIDS datasets to classical preprocessing and regularisation \cite{gillani2026}. Two results survived its first version: a QSVM that outranked the random-feature surrogate, and a 4-qubit model that beat the best classical model at 1\% false-positive rate under distribution shift. The authors' repository later attributes the first to the tuning of the classical baseline, so the second is the only surviving operating-point result in the corpus, and it awaits replication. QATNet's ablation shows that its VQC adds over PCA and amplitude encoding alone, but its tree comparators see only the compressed amplitude features \cite{danasabe2026}. Kadi \emph{et al.} show that the encoding choice decides accuracy and qubit cost, and they select features with XGBoost before encoding \cite{kadi2025}; the classical selector shapes what the circuit sees.
+Hybrid models place classical preprocessing before and classical learners after the circuit. An attribution audit with parameter-matched controls and a random-feature surrogate assigned the apparent quantum gains on four NIDS datasets to classical preprocessing and regularisation \cite{gillani2026}. Two results survived its first version: a QSVM that outranked the random-feature surrogate, and a 4-qubit model that beat the best classical model at 1\% false-positive rate under distribution shift. The authors' repository later attributes the first to the tuning of the classical baseline, so the second is the only surviving operating-point result in the corpus, and it awaits replication. QATNet's ablation shows that its VQC adds over PCA and amplitude encoding alone, but its tree comparators see only the compressed amplitude features \cite{danasabe2026}. Kadi \emph{et al.} show that the encoding choice decides accuracy and qubit cost, and they select features with XGBoost before encoding \cite{kadi2025}; the classical selector shapes what the circuit sees. The same problem appears in grid ensembles: a stacking model on testbed data feeds a random-forest meta-learner with both the quantum classifiers' outputs and the raw features, while its quantum members fall to F1 of zero at 512 samples; without a forest on the raw features alone, its gain cannot be assigned to the quantum part \cite{vasan2025}. In the stealth-attack study the ``quantum features'' are Pauli-$Z$ expectations of a three-qubit product-and-CNOT circuit, which are fixed trigonometric functions of the inputs that a classical computer evaluates exactly \cite{ogiesoba2025}.
 
 The relay study removes its quantum layer without adding parameters, which is good practice \cite{saber2026}. Its layer, however, is a fixed, non-trainable 4-qubit, depth-1 map on 20-ms windows, a small deterministic nonlinearity that a classical computer evaluates exactly. The ablation shows that a nonlinear input map helps the weaker backbones; it does not show that the map must be quantum. A classical fixed nonlinear map of the same input size, such as random Fourier features, is the missing control.
 
@@ -320,7 +344,7 @@ G5 Protection-adjacent & Blocking or supervision of trips only after G0--G4; fai
 Four studies attack the detector. Three use white-box gradient attacks on simulators \cite{ngo2026,addo2025,li2025qsta}. QSTAformer's robustness comes from adversarial training: without it, accuracy falls to about 20\% under C\&W and collapses under PGD \cite{li2025qsta}. The only study that tests white-box and transferred attacks in one protocol finds that a transferred attack leaves the QSVM's retention of clean macro-F1 at 0.917, which looks robust, but its own white-box attack cuts retention to 0.023 \cite{islam2026}. Because the QSVM starts barely above chance, high retention under transfer is uninformative, consistent with the transfer asymmetry in \cite{west2023}. Claims of inherent quantum robustness are therefore unsupported for grid detectors.
 
 \subsection{Latency}
-Six studies report timing, all for simulated circuits. The relay detector needs 22.5--23.7~ms per decision offline, against 0.02--1.08~ms for the classical backbones, and the authors cite a protection decision window of 25--33~ms at 60~Hz \cite{saber2026}. In the online HIL test the end-to-end time is $163\pm35$~ms, outside that window; the authors reposition the detector as a post-trip diagnostic \cite{saber2026}. The related VQC study reports $115\pm24$~ms in HIL \cite{hammadia2025}. QATNet's 0.71~ms per sample is a simulator figure \cite{danasabe2026}. No study reports latency for a quantum processor, including queueing and shot overhead, which is the quantity a deployment would face.
+Eight studies report timing, none for a quantum processor. The relay detector needs 22.5--23.7~ms per decision offline, against 0.02--1.08~ms for the classical backbones, and the authors cite a protection decision window of 25--33~ms at 60~Hz \cite{saber2026}. In the online HIL test the end-to-end time is $163\pm35$~ms, outside that window; the authors reposition the detector as a post-trip diagnostic \cite{saber2026}. The related VQC study reports $115\pm24$~ms in HIL \cite{hammadia2025}. QATNet's 0.71~ms per sample is a simulator figure \cite{danasabe2026}. On a CPU, a 4-qubit hybrid network was about 65 times slower per sample than its classical counterpart \cite{pornobi2026}. A federated voltage-control study reports 150~ms detection and 1.2--2.1~ms inference on a microcontroller, but does not describe the quantum detector to which these figures would apply \cite{singh2025qrfdrl}. No study reports latency for a quantum processor, including queueing and shot overhead, which is the quantity a deployment would face.
 
 \subsection{Hardware and compute}
 Hardware runs are small. A QNN on an IonQ processor had to be cut from six layers to two and was tested on 776 samples, 3.5\% of its test set, at 1000 shots \cite{kukliansky2024}. A multi-backend IBM study reports large variation across devices without stating sample sizes \cite{abreu2024}. Simulation is also costly: one theft model needed about 168~h on a GPU workstation and about five days on an H100 node \cite{charnaux2026}. Training cost is rarely compared with that of the classical baseline.
@@ -343,16 +367,16 @@ The five threats map directly to checks that a study or a utility pilot can run 
 \toprule
 Threat & Pos.\ studies & Check & Minimum report \\
 \midrule
-1 Weak comparator & 11/12 & Tuned RF and gradient boosting on identical features & Comparator search spaces and best configurations \\
-2 Unequal tuning & 11/12 & Equal trial budget; seeds $\ge$5 & Budget, seeds, mean $\pm$ s.d.; significance test \\
-3 Split leakage & 12/12 & Hold-out by file, scenario or time & Split unit; row vs hold-out gap \\
-4 Classical attribution & 9/12 & Quantum-layer ablation; random-feature surrogate & Effect of removing or replacing the circuit \\
+1 Weak comparator & 14/15 & Tuned RF and gradient boosting on identical features & Comparator search spaces and best configurations \\
+2 Unequal tuning & 14/15 & Equal trial budget; seeds $\ge$5 & Budget, seeds, mean $\pm$ s.d.; significance test \\
+3 Split leakage & 15/15 & Hold-out by file, scenario or time; resampling after the split & Split unit; row vs hold-out gap \\
+4 Classical attribution & 12/15 & Quantum-layer ablation; random-feature surrogate & Effect of removing or replacing the circuit \\
 5 Kernel pathology & -- & Off-diagonal kernel spread; Gram rank; shot count & Kernel statistics; collapsed runs \\
 \bottomrule
 \end{tabular}
 \vspace{2pt}
 
-\raggedright\scriptsize Pos.\ studies: number of the 12 studies claiming a quantum benefit that lack the check (Fig.~\ref{fig:evmap}); threat 5 applies only to kernel models and was not coded.
+\raggedright\scriptsize Pos.\ studies: number of the 15 studies claiming a quantum benefit that lack the check (Fig.~\ref{fig:evmap}); threat 5 applies only to kernel models and was not coded.
 \end{table}
 
 
@@ -378,10 +402,10 @@ The evidence points to five concrete priorities.
 \emph{5) Report hardware latency end to end.} Include queueing, compilation, shots and communication for a real processor, and state which protection function the latency is compared with.
 
 \section{Limitations of This Review}\label{sec:limits}
-The search was targeted rather than a logged database query, so the corpus may miss studies; Fig.~\ref{fig:prisma} marks the counts to be completed. Twelve reports could not be retrieved, including two grid-specific studies of FDIA detection with quantum kernels and variational circuits \cite{huang2026,hammadia2026}, which may report stronger controls than the retrieved studies; their exclusion could bias the conclusions in either direction. Several Tier B and two Tier A works are preprints \cite{islam2026,ngo2026}; they were included because they contain the strongest controls, and their results may change, as one already has \cite{mahmoud2026}. Safeguards were coded from the authors' text by one reader; a second independent coding \todo{to be done before submission} would allow agreement to be reported. Finally, Tier B evidence from network data transfers to grid telemetry only partly.
+The database search used one index and one preprint server, and network-side QML studies were found by targeted and citation searching, so the corpus may miss studies. Eighteen reports could not be retrieved, eight of them eligible grid studies from the database search, including two of FDIA detection with quantum kernels and variational circuits \cite{huang2026,hammadia2026} and one reporting hardware execution; they may report stronger controls than the retrieved studies, so their absence could bias the conclusions in either direction. Eleven records of unclear eligibility were not assessed in full. Titles and abstracts were screened by one reader. Several Tier B and three Tier A works are preprints \cite{islam2026,ngo2026,ogiesoba2025}; they were included because some contain the strongest controls, and their results may change, as one already has \cite{mahmoud2026}. Safeguards were coded from the authors' text by one reader; a second coder (S.~K.~M.) is independently coding a random sample of 12 studies, and agreement \todo{Cohen's $\kappa$ to be added} will be reported. Finally, Tier B evidence from network data transfers to grid telemetry only partly.
 
 \section{Conclusion}
-The current evidence does not show that QML detects smart-grid cyber-attacks better than tuned classical models. Positive results come from studies without tuned tree comparators, equal tuning or leakage-controlled splits, and the two studies that apply all three controls find no advantage. No grid attack-detection study ran on a quantum processor, robustness claims do not survive white-box attacks on the quantum model, and the one measured relay latency exceeds its pre-trip window online. Three narrow regimes, low-label, distribution-shifted and quantum-native data, remain open. The deployment-gated protocol proposed here sets the evidence a QML detector must produce before it is trusted near grid protection.
+The current evidence does not show that QML detects smart-grid cyber-attacks better than tuned classical models. Positive results come from studies without tuned tree comparators, equal tuning or leakage-controlled splits, and the two studies that apply all three controls find no advantage. No retrieved grid attack-detection study ran on a quantum processor, robustness claims do not survive white-box attacks on the quantum model, and the one measured relay latency exceeds its pre-trip window online. Three narrow regimes, low-label, distribution-shifted and quantum-native data, remain open. The deployment-gated protocol proposed here sets the evidence a QML detector must produce before it is trusted near grid protection.
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
