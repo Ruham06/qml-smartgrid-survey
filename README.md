@@ -14,7 +14,6 @@ Supplementary material for the review by F. I. J. Farhad, A. Shahidinejad, M. M.
 | `screening/fulltext_candidates.csv` | The 41 records that went to full-text stage (30 eligible, 11 unclear) and whether each was already in the corpus |
 | `data/evidence_matrix.csv` | Coding of the 37 empirical studies against seven design safeguards (one row per study) |
 | `data/evidence_ledger.md`, `data/evidence_ledger_addendum.md` | Per-paper extraction notes: task, data, model, comparators, split, results and validity threats |
-| `coding/second_coder_sample.md` | Random sample, seed and codebook for the second independent coding |
 
 ## Selection in numbers
 
