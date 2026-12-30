@@ -13,6 +13,7 @@ Supplementary material for the review by F. I. J. Farhad, A. Shahidinejad, M. M.
 | `screening/screening_criteria.md` | The inclusion and exclusion rules applied at screening, with the rules for hard cases |
 | `screening/fulltext_candidates.csv` | The 41 records that went to full-text stage (30 eligible, 11 unclear) and whether each was already in the corpus |
 | `data/evidence_matrix.csv` | Coding of the 37 empirical studies against seven design safeguards (one row per study) |
+| `data/tierA_design_table.csv` | Full version of Table III: data and split with sample sizes, quantum model and execution, strongest classical comparator, reported figures and main threat for the 24 Tier A studies |
 | `data/evidence_ledger.md`, `data/evidence_ledger_addendum.md` | Per-paper extraction notes: task, data, model, comparators, split, results and validity threats |
 
 ## Selection in numbers
